@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassaan Rasool | Frontend Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+--bg:#0f172a;
+--text:#f8fafc;
+--accent:#38bdf8;
+--hover:#0284c7;
+--card:#1e293b;
+--form-bg:#1e293b;
+--form-focus:#38bdf8;
+--nav-bg:rgba(2,6,23,0.85);
+}
+
+/* Global */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;position:relative;}
+a{text-decoration:none;color:var(--text);}
+section{padding:80px 8%;position:relative;z-index:1;}
+h2{color:var(--text);}
+
+/* Navbar */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 50px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(15px);
+  border-radius:12px;
+  position:sticky;
+  top:10px;
+  z-index:1000;
+  box-shadow:0 5px 25px rgba(0,0,0,0.6);
+}
+nav h2{
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:1px;
+  font-size:26px;
+  cursor:pointer;
+  transition:0.3s;
+}
+nav h2:hover{transform:scale(1.05);}
+nav a{
+  margin-left:20px;
+  padding:10px 20px;
+  border-radius:8px;
+  transition:.3s;
+  font-weight:500;
+  background:rgba(56,189,248,0.15);
+  color:var(--accent);
+}
+nav a:hover{background:var(--accent);color:#0f172a;transform:scale(1.05);}
+
+/* Hero */
+.hero{
+  min-height:90vh;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 8%;
+  position:relative;
+  z-index:1;
+  perspective:1000px;
+}
+.hero-text{max-width:500px; opacity:0; transform:translateY(30px); transition: all 1s ease-out;}
+.hero-img{opacity:0; transform:translateY(30px); transition: all 1s ease-out; will-change: transform;}
+.hero-text.visible, .hero-img.visible{opacity:1; transform:translateY(0);}
+.hero-text h1{font-size:48px; margin-bottom:20px; display:inline-block;}
+.hero-text span{color:var(--accent);}
+.hero-text p{font-size:20px; margin:20px 0; color:#cbd5f5; display:inline-block;}
+
+/* Buttons */
+.btn{background:var(--accent);border:none;padding:14px 30px;border-radius:8px;cursor:pointer;color:white;transition:.3s;font-weight:500; animation: floatBtn 3s ease-in-out infinite;}
+@keyframes floatBtn{0%{transform:translateY(0);}50%{transform:translateY(-3px);}100%{transform:translateY(0);}}
+.btn:hover{transform:scale(1.08); box-shadow:0 4px 20px rgba(56,189,248,0.5);}
+
+/* Section Titles */
+.section-title{text-align:center;font-size:36px;margin-bottom:35px;color:var(--accent); animation: floatTitle 4s ease-in-out infinite;}
+@keyframes floatTitle{0%{transform:translateY(0);}50%{transform:translateY(-5px);}100%{transform:translateY(0);}}
+
+/* Cards */
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:12px;
+  transition:.8s;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  opacity:0; transform:translateY(20px);
+}
+.card.visible{opacity:1; transform:translateY(0);}
+.card:hover{transform:translateY(-8px); background:rgba(56,189,248,0.15);}
+
+/* About Section */
+.about{max-width:750px;margin:auto;text-align:center;line-height:1.8;color:#cbd5f5;}
+
+/* Skills Section */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:25px;margin-top:40px;}
+.skill-card{background:var(--card);padding:20px;border-radius:12px;text-align:center;transition:.3s;cursor:pointer; opacity:0; transform:translateY(20px);}
+.skill-card.visible{opacity:1; transform:translateY(0);}
+.skill-card:hover{background:rgba(56,189,248,0.15);transform:scale(1.05);}
+.skill-bar{height:6px;background:var(--accent);width:0%;border-radius:6px;margin-top:10px;transition:width 1.2s ease-in-out;}
+
+/* Projects Section */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;}
+
+/* Contact Section */
+.contact form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:450px;
+  margin:auto;
+  background:linear-gradient(135deg,#0b0f1e,#1e293b);
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.7);
+  transition:all 0.3s;
+}
+.contact form:hover{transform:translateY(-5px);}
+input,textarea{
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  background:#1e293b;
+  color:white;
+  transition:.3s;
+}
+input:focus,textarea:focus{outline:none; background:#0f172a; border:2px solid var(--accent);}
+
+/* Social Icons */
+.social i{font-size:28px;margin:12px;color:var(--accent);transition:.3s;}
+.social i:hover{transform:scale(1.2); color:var(--hover);}
+
+/* Footer */
+footer{text-align:center;padding:40px;background:#020617;margin-top:50px;}
+
+/* Responsive */
+@media(max-width:900px){.hero{flex-direction:column;text-align:center;}.hero-img{margin-top:40px;}.hero-text h1{font-size:36px;}}
+canvas#background{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+</style>
+</head>
+<body>
+
+<canvas id="background"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+<h2 id="homeBtn">Hassaan</h2>
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+<a class="btn" id="linkedinBtn">LinkedIn</a>
+<a class="btn" id="cvBtn">Download Resume</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<h1 id="heroName">Hi, I'm <span>Hassaan Rasool</span></h1>
+<p id="heroDesc">Frontend Developer | React.js | UI/UX Enthusiast</p>
+</div>
+<div class="hero-img">
+<img src="profile.png" alt="Hassaan Rasool" style="width:300px; border-radius:20px; box-shadow:0 15px 40px rgba(0,0,0,0.6);">
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="card about">
+Frontend Developer passionate about building modern, responsive, and user-friendly websites. Skilled in HTML, CSS, Bootstrap, JavaScript, React.js, and UI/UX design.
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2 class="section-title">Skills</h2>
+<div class="skills">
+<div class="skill-card">HTML<div class="skill-bar" data-width="95%"></div></div>
+<div class="skill-card">CSS<div class="skill-bar" data-width="90%"></div></div>
+<div class="skill-card">JavaScript<div class="skill-bar" data-width="85%"></div></div>
+<div class="skill-card">React.js<div class="skill-bar" data-width="80%"></div></div>
+<div class="skill-card">UI/UX<div class="skill-bar" data-width="90%"></div></div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+<div class="projects">
+<div class="card project"><h3>Portfolio Website</h3><p>Responsive developer portfolio with modern UI.</p></div>
+<div class="card project"><h3>React Web Application</h3><p>Interactive application built with React.js.</p></div>
+<div class="card project"><h3>Business Landing Page</h3><p>Modern responsive landing page for companies.</p></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="section-title">Contact</h2>
+<div class="card contact">
+<form id="contact-form">
+<input type="text" name="user_name" placeholder="Your Name" required>
+<input type="email" name="user_email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message" required></textarea>
+<button class="btn">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Hassaan Rasool</p>
+<div class="social">
+<i class="fab fa-linkedin" id="linkedinIcon"></i>
+<i class="fab fa-github"></i>
+<i class="fab fa-twitter"></i>
+</div>
+</footer>
+
+<script>
+// Intersection Observer for fade-in
+const observerOptions = {threshold:0.3};
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+}, observerOptions);
+observer.observe(document.querySelector('.hero-text'));
+observer.observe(document.querySelector('.hero-img'));
+document.querySelectorAll('.card, .skill-card').forEach(el => observer.observe(el));
+
+// Skill bars
+const skillBars = document.querySelectorAll('.skill-bar');
+window.addEventListener('scroll', () => {
+  skillBars.forEach(bar => {
+    const rect = bar.getBoundingClientRect();
+    if(rect.top < window.innerHeight){ bar.style.width = bar.dataset.width; }
+  });
+});
+
+// CV Download & LinkedIn
+document.getElementById('cvBtn').addEventListener('click', ()=>{
+  const link=document.createElement('a'); link.href='Hassaan_Rasool_CV.pdf'; link.download='Hassaan_Rasool_Resume.pdf'; link.click();
+});
+document.getElementById('linkedinBtn').addEventListener('click', ()=>{ window.open('https://www.linkedin.com/in/hassaan-rasool-599682308','_blank'); });
+document.getElementById('linkedinIcon').addEventListener('click', ()=>{ window.open('https://www.linkedin.com/in/hassaan-rasool-599682308','_blank'); });
+
+// Home button scroll to top
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// Hero text floating wave
+const heroName = document.getElementById('heroName');
+const heroDesc = document.getElementById('heroDesc');
+let t=0;
+function animateHeroText(){ t+=0.02; heroName.style.transform=`translateY(${Math.sin(t)*5}px)`; heroDesc.style.transform=`translateY(${Math.sin(t+1)*5}px)`; requestAnimationFrame(animateHeroText);}
+animateHeroText();
+
+// Hero image parallax on mouse
+const heroImg = document.querySelector('.hero-img img');
+document.querySelector('.hero').addEventListener('mousemove', e=>{
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+  const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+  heroImg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+});
+document.querySelector('.hero').addEventListener('mouseleave', ()=>{ heroImg.style.transform='translate3d(0,0,0)'; });
+
+// Background Animation
+const canvas = document.getElementById('background');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+for(let i=0;i<150;i++){
+  particles.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*2+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5, angle:Math.random()*Math.PI*2});
+}
+function drawGradientBackground(){
+  const gradient = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  gradient.addColorStop(0,'#0a0f1e');
+  gradient.addColorStop(1,'#1b1f2c');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+function animateParticles(){
+  drawGradientBackground();
+  particles.forEach(p=>{
+    p.x += Math.cos(p.angle)*0.5 + p.dx;
+    p.y += Math.sin(p.angle)*0.5 + p.dy;
+    p.angle += 0.005;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,255,255,0.8)';
+    ctx.fill();
+    if(p.x>canvas.width)p.x=0; if(p.x<0)p.x=canvas.width;
+    if(p.y>canvas.height)p.y=0; if(p.y<0)p.y=canvas.height;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+</script>
+</body>
+</html>
